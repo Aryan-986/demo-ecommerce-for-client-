@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nepmarket | Multi-Vendor Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #1e293b; }
+        .tab { display: none; animation: slideUp 0.4s ease-out; }
+        .tab.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-10px); }
+    </style>
+</head>
+<body class="antialiased">
+
+<header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="cursor-pointer" onclick="showTab('store')">
+            <h1 class="text-2xl font-extrabold tracking-tighter text-slate-900">nepmarket<span class="text-indigo-600">.</span></h1>
+        </div>
+        <nav class="hidden md:flex gap-2 bg-slate-100 p-1 rounded-2xl">
+            <button onclick="showTab('store')" class="nav-btn bg-white shadow-sm px-6 py-2 rounded-xl font-bold text-slate-800 transition-all">Shop</button>
+            <button onclick="showTab('seller')" class="nav-btn px-6 py-2 rounded-xl font-bold text-slate-500 hover:text-slate-800 transition-all">Seller Hub</button>
+            <button onclick="showTab('admin')" class="nav-btn px-6 py-2 rounded-xl font-bold text-slate-500 hover:text-slate-800 transition-all">Admin</button>
+        </nav>
+        <div class="flex items-center gap-4">
+            <div class="relative cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                <span class="absolute -top-2 -right-2 bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto p-6">
+
+    <section id="store" class="tab active">
+        
+        <div class="flex flex-col md:flex-row gap-6 justify-between items-center mb-10">
+            <div class="relative w-full md:w-1/2">
+                <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </span>
+                <input type="text" placeholder="Search brands, products or vendors..." class="w-full bg-white border border-slate-200 py-4 pl-12 pr-4 rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all shadow-sm">
+            </div>
+            <div class="flex gap-4 overflow-x-auto w-full md:w-auto pb-2">
+                <button class="whitespace-nowrap bg-indigo-600 text-white px-6 py-2.5 rounded-full font-bold text-sm">All Products</button>
+                <button class="whitespace-nowrap bg-white text-slate-600 px-6 py-2.5 rounded-full font-bold text-sm border border-slate-100 hover:bg-slate-50 transition-all">Electronics</button>
+                <button class="whitespace-nowrap bg-white text-slate-600 px-6 py-2.5 rounded-full font-bold text-sm border border-slate-100 hover:bg-slate-50 transition-all">Furniture</button>
+                <button class="whitespace-nowrap bg-white text-slate-600 px-6 py-2.5 rounded-full font-bold text-sm border border-slate-100 hover:bg-slate-50 transition-all">Apparel</button>
+            </div>
+        </div>
+
+        <div class="relative rounded-[3rem] overflow-hidden mb-16 bg-slate-900 min-h-[450px] flex items-center shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Hero">
+            <div class="relative z-10 px-8 md:px-16 max-w-2xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-white text-xs font-bold mb-6 border border-white/20">
+                    <span class="w-2 h-2 bg-indigo-400 rounded-full animate-pulse"></span>
+                    NEW VENDORS JOINED TODAY
+                </div>
+                <h2 class="text-5xl md:text-7xl font-black text-white mb-6 leading-[1.1]">Elevate Your <br><span class="text-indigo-400">Lifestyle.</span></h2>
+                <p class="text-slate-300 text-lg mb-10 max-w-lg">Shop directly from verified global boutiques. Support independent creators with secure, platform-protected payments.</p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-indigo-600 hover:bg-indigo-500 text-white px-10 py-5 rounded-2xl font-bold transition-all shadow-xl shadow-indigo-500/40 scale-105 hover:scale-110">Shop the Collection</button>
+                    <button class="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white border border-white/30 px-10 py-5 rounded-2xl font-bold transition-all">View Lookbook</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+            <div class="flex items-center gap-4 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <div class="bg-indigo-50 p-3 rounded-2xl text-indigo-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" /></svg>
+                </div>
+                <div><h5 class="font-bold text-sm">Free Delivery</h5><p class="text-xs text-slate-400">On orders over Rs100</p></div>
+            </div>
+            <div class="flex items-center gap-4 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <div class="bg-emerald-50 p-3 rounded-2xl text-emerald-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                </div>
+                <div><h5 class="font-bold text-sm">Secure Payment</h5><p class="text-xs text-slate-400">SSL Encrypted</p></div>
+            </div>
+            <div class="flex items-center gap-4 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <div class="bg-orange-50 p-3 rounded-2xl text-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                </div>
+                <div><h5 class="font-bold text-sm">30 Days Return</h5><p class="text-xs text-slate-400">Easy exchange</p></div>
+            </div>
+            <div class="flex items-center gap-4 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm">
+                <div class="bg-blue-50 p-3 rounded-2xl text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                </div>
+                <div><h5 class="font-bold text-sm">24/7 Support</h5><p class="text-xs text-slate-400">Proactive help</p></div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-end mb-8">
+            <div>
+                <h3 class="text-3xl font-black text-slate-900">Trending Now</h3>
+                <p class="text-slate-400">The most popular items across all vendors</p>
+            </div>
+            <button class="text-indigo-600 font-bold hover:underline">View All Collection</button>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+            <div onclick="openProduct('Wireless Audio Pro', 'Rs299', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e', 'TechHub')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm border border-slate-50 cursor-pointer">
+                <div class="relative overflow-hidden rounded-[1.5rem] mb-4 group">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=600" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <span class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter shadow-sm">Free Shipping</span>
+                </div>
+                <div class="px-2">
+                    <p class="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-1">Electronics</p>
+                    <h4 class="font-bold text-lg mb-1">Wireless Audio Pro</h4>
+                    <p class="text-slate-400 text-sm mb-4">By TechHub Store</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-extrabold">Rs299</span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-indigo-600 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="openProduct('Nordic Oak Chair', 'Rs450', 'https://images.unsplash.com/photo-1592078615290-033ee584e267', 'HomeDecor')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm border border-slate-50 cursor-pointer">
+                <div class="relative overflow-hidden rounded-[1.5rem] mb-4 group">
+                    <img src="https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=600" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="px-2">
+                    <p class="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-1">Furniture</p>
+                    <h4 class="font-bold text-lg mb-1">Nordic Oak Chair</h4>
+                    <p class="text-slate-400 text-sm mb-4">By HomeDecor Co.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-extrabold">Rs450</span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-indigo-600 transition-colors">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="openProduct('BrewMaster Elite', 'Rs180', 'https://images.unsplash.com/photo-1520970014086-2208d477c36a', 'KitchenQueen')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm border border-slate-50 cursor-pointer">
+                <div class="relative overflow-hidden rounded-[1.5rem] mb-4 group">
+                    <img src="https://images.unsplash.com/photo-1520970014086-2208d477c36a?q=80&w=600" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                    <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter">Sale -20%</span>
+                </div>
+                <div class="px-2">
+                    <p class="text-xs font-bold text-orange-600 uppercase tracking-widest mb-1">Kitchen</p>
+                    <h4 class="font-bold text-lg mb-1">BrewMaster Elite</h4>
+                    <p class="text-slate-400 text-sm mb-4">By KitchenQueen</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-extrabold">Rs180</span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-indigo-600 transition-colors">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div onclick="openProduct('Urban Explorer Pack', 'Rs120', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62', 'TravelEase')" class="product-card bg-white p-4 rounded-[2rem] shadow-sm border border-slate-50 cursor-pointer">
+                <div class="relative overflow-hidden rounded-[1.5rem] mb-4 group">
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=600" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="px-2">
+                    <p class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">Lifestyle</p>
+                    <h4 class="font-bold text-lg mb-1">Urban Explorer Pack</h4>
+                    <p class="text-slate-400 text-sm mb-4">By TravelEase</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-extrabold">Rs120</span>
+                        <button class="bg-slate-900 text-white p-3 rounded-xl hover:bg-indigo-600 transition-colors">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-[3rem] p-8 md:p-16 mb-20 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-indigo-600 rounded-full blur-[120px] opacity-20"></div>
+            <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-4xl font-black text-white mb-4">Join the Inner Circle</h3>
+                    <p class="text-slate-400 text-lg">Get early access to vendor drops and exclusive platform-wide discounts every weekend.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email" class="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button class="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-indigo-500 transition-all">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="product-detail" class="tab">
+        <button onclick="showTab('store')" class="flex items-center gap-2 text-slate-500 font-bold mb-8 hover:text-indigo-600 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+            Back to Catalog
+        </button>
+
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div class="space-y-4">
+                <img id="detail-img" src="" class="w-full h-[500px] object-cover rounded-[3rem] shadow-2xl border-4 border-white" alt="Main View">
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="h-24 bg-slate-200 rounded-2xl overflow-hidden opacity-50 hover:opacity-100 cursor-pointer transition-all border-2 border-indigo-500"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=200" class="w-full h-full object-cover"></div>
+                    <div class="h-24 bg-slate-200 rounded-2xl overflow-hidden opacity-50 hover:opacity-100 cursor-pointer transition-all"><img src="https://images.unsplash.com/photo-1583394838336-acd9929a339e?q=80&w=200" class="w-full h-full object-cover"></div>
+                    <div class="h-24 bg-slate-200 rounded-2xl overflow-hidden opacity-50 hover:opacity-100 cursor-pointer transition-all"><img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?q=80&w=200" class="w-full h-full object-cover"></div>
+                    <div class="h-24 bg-slate-200 rounded-2xl overflow-hidden opacity-50 hover:opacity-100 cursor-pointer transition-all"><img src="https://images.unsplash.com/photo-1491927570842-0261e29b5873?q=80&w=200" class="w-full h-full object-cover"></div>
+                </div>
+            </div>
+
+            <div class="p-4">
+                <div class="flex items-center gap-2 mb-4">
+                    <span id="detail-vendor" class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider">Vendor: TechHub</span>
+                    <span class="text-slate-400 text-sm">• 1,240 Sales</span>
+                </div>
+                <h2 id="detail-title" class="text-5xl font-extrabold text-slate-900 mb-4 leading-tight">Wireless Audio Pro</h2>
+                
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="flex text-yellow-400">
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-6 h-6 text-slate-300" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <span class="text-slate-900 font-bold underline cursor-pointer">48 Reviews</span>
+                </div>
+
+                <div class="text-4xl font-black text-slate-900 mb-8" id="detail-price">Rs299</div>
+
+                <p class="text-slate-500 text-lg leading-relaxed mb-8">
+                    Experience unparalleled sound quality with our flagship model. Designed for professionals, this product offers noise cancellation, 40-hour battery life, and a seamless multi-vendor warranty.
+                </p>
+
+                <div class="flex gap-4 mb-12">
+                    <button class="flex-1 bg-indigo-600 text-white h-16 rounded-[1.5rem] font-bold text-xl shadow-xl shadow-indigo-200 hover:bg-indigo-700 transition-all">Add to Cart</button>
+                    <button class="w-16 h-16 border-2 border-slate-200 rounded-[1.5rem] flex items-center justify-center hover:bg-slate-50 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                    </button>
+                </div>
+
+                <div class="border-t border-slate-100 pt-8">
+                    <h3 class="text-xl font-bold mb-6">Customer Reviews</h3>
+                    <div class="space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-3xl">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-10 h-10 bg-slate-300 rounded-full"></div>
+                                <div>
+                                    <h4 class="font-bold text-sm">Sarah J.</h4>
+                                    <p class="text-xs text-green-600 font-bold">✓ Verified Purchase</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-600">The quality surpassed my expectations. This seller was very responsive and the packaging was premium. Highly recommended for anyone looking for the best in class!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seller" class="tab">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full uppercase">Vendor Mode</span>
+                    <span class="text-slate-400 text-sm">Last login: 2 mins ago</span>
+                </div>
+                <h2 class="text-4xl font-black text-slate-900">Merchant Hub</h2>
+            </div>
+            <div class="flex gap-3">
+                <button class="bg-white border border-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-50 transition-all">Export Reports</button>
+                <button class="bg-indigo-600 text-white px-6 py-3 rounded-2xl font-bold shadow-lg shadow-indigo-200 hover:scale-105 transition-all">+ Add New Product</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                <p class="text-slate-400 font-semibold text-sm mb-1">Total Earnings</p>
+                <h3 class="text-3xl font-black text-slate-900">Rs24,500.00</h3>
+                <p class="text-emerald-500 text-xs font-bold mt-2 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd" /></svg>
+                    +14.5% vs last month
+                </p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                <p class="text-slate-400 font-semibold text-sm mb-1">Active Orders</p>
+                <h3 class="text-3xl font-black text-slate-900">12</h3>
+                <p class="text-slate-400 text-xs mt-2 font-medium">4 requiring immediate action</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                <p class="text-slate-400 font-semibold text-sm mb-1">Store Rating</p>
+                <h3 class="text-3xl font-black text-slate-900">4.9<span class="text-lg text-slate-300">/5</span></h3>
+                <p class="text-indigo-600 text-xs font-bold mt-2 italic">Top Rated Seller</p>
+            </div>
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100">
+                <p class="text-slate-400 font-semibold text-sm mb-1">Product Views</p>
+                <h3 class="text-3xl font-black text-slate-900">1.2k</h3>
+                <p class="text-slate-400 text-xs mt-2 font-medium">Daily average: 84</p>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
+                <div class="p-8 border-b border-slate-50 flex justify-between items-center">
+                    <h3 class="text-xl font-bold text-slate-900">Recent Orders</h3>
+                    <button class="text-indigo-600 font-bold text-sm hover:underline">View All</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-400 text-[10px] uppercase tracking-widest">
+                                <th class="px-8 py-4">Order ID</th>
+                                <th class="px-8 py-4">Customer</th>
+                                <th class="px-8 py-4">Amount</th>
+                                <th class="px-8 py-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-8 py-6 font-mono text-sm text-slate-500">#ORD-7721</td>
+                                <td class="px-8 py-6 font-bold text-slate-800">Alex Thompson</td>
+                                <td class="px-8 py-6 font-black text-slate-900">Rs299.00</td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-lg text-xs font-bold">Processing</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-8 py-6 font-mono text-sm text-slate-500">#ORD-7719</td>
+                                <td class="px-8 py-6 font-bold text-slate-800">Maria Garcia</td>
+                                <td class="px-8 py-6 font-black text-slate-900">Rs120.00</td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-xs font-bold">Shipped</span>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-8 py-6 font-mono text-sm text-slate-500">#ORD-7715</td>
+                                <td class="px-8 py-6 font-bold text-slate-800">Jordan Lee</td>
+                                <td class="px-8 py-6 font-black text-slate-900">Rs450.00</td>
+                                <td class="px-8 py-6">
+                                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-lg text-xs font-bold">Pending</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h4 class="text-slate-400 font-bold text-xs uppercase mb-4 tracking-widest">Available Payout</h4>
+                        <p class="text-4xl font-black mb-6">Rs4,280.50</p>
+                        <button class="w-full bg-white text-slate-900 py-4 rounded-2xl font-bold hover:bg-indigo-50 transition-all">Withdraw to Bank</button>
+                    </div>
+                    <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-indigo-600 rounded-full blur-3xl opacity-30"></div>
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] p-8 shadow-sm border border-slate-100">
+                    <h4 class="font-bold text-slate-900 mb-6">Quick Settings</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+                            <span class="text-sm font-bold">Vacation Mode</span>
+                            <div class="w-10 h-6 bg-slate-300 rounded-full relative">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+                            <span class="text-sm font-bold">Flash Sale Auto-Apply</span>
+                            <div class="w-10 h-6 bg-indigo-600 rounded-full relative">
+                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin" class="tab">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-10 gap-4">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="bg-emerald-100 text-emerald-700 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">System Overlord</span>
+                    <span class="flex items-center gap-1 text-emerald-600 text-sm font-bold">
+                        <span class="relative flex h-2 w-2">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        System Online: 100% Uptime
+                    </span>
+                </div>
+                <h2 class="text-4xl font-black text-slate-900">Platform Control</h2>
+            </div>
+            <div class="flex gap-3">
+                <button class="bg-slate-900 text-white px-6 py-3 rounded-2xl font-bold shadow-xl hover:bg-slate-800 transition-all">Global Settings</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="bg-indigo-600 rounded-[2.5rem] p-8 text-white shadow-2xl shadow-indigo-200">
+                <p class="text-indigo-200 font-bold text-xs uppercase tracking-widest mb-2">Total Marketplace GMV</p>
+                <h3 class="text-5xl font-black mb-4">Rs1.2M</h3>
+                <div class="w-full bg-white/20 h-2 rounded-full overflow-hidden">
+                    <div class="bg-white h-full w-3/4"></div>
+                </div>
+                <p class="text-indigo-100 text-xs mt-4">75% of yearly target reached</p>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+                <p class="text-slate-400 font-bold text-xs uppercase tracking-widest mb-2">Platform Revenue (10%)</p>
+                <h3 class="text-5xl font-black text-slate-900">Rs120K</h3>
+                <p class="text-emerald-500 font-bold text-sm mt-4">+ Rs12,400 today</p>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+                <p class="text-slate-400 font-bold text-xs uppercase tracking-widest mb-2">Active Entities</p>
+                <div class="flex justify-between items-end mt-2">
+                    <div>
+                        <h3 class="text-4xl font-black text-slate-900">842</h3>
+                        <p class="text-slate-400 text-xs">Verified Vendors</p>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-4xl font-black text-slate-900">12k</h3>
+                        <p class="text-slate-400 text-xs">Active Buyers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+            <div class="bg-white rounded-[3rem] p-10 shadow-sm border border-slate-100">
+                <h3 class="text-2xl font-black text-slate-900 mb-8 flex justify-between items-center">
+                    New Vendor Requests
+                    <span class="bg-orange-500 text-white text-[10px] px-2 py-1 rounded-md">8 NEW</span>
+                </h3>
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600 font-black text-xl">U</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Urban Threads</h4>
+                                <p class="text-xs text-slate-500">Fashion & Apparel • NYC, USA</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="p-3 bg-white border border-slate-200 rounded-xl hover:text-red-500 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                            <button class="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-lg shadow-indigo-100">Verify</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between p-6 bg-slate-50 rounded-3xl border border-slate-100 opacity-60">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-emerald-600 font-black text-xl">G</div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Green Leaf Tech</h4>
+                                <p class="text-xs text-slate-500">Solar Solutions • Berlin, DE</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">Reviewing Docs...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-8">
+                <div class="bg-slate-900 rounded-[3rem] p-10 text-white">
+                    <h3 class="text-2xl font-black mb-8 italic">Commission Engine</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-bold text-slate-400 uppercase">Standard Fee</span>
+                                <span class="font-black text-xl">12.5%</span>
+                            </div>
+                            <input type="range" class="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 pt-4">
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <p class="text-[10px] font-bold text-slate-500 uppercase">Gateway Fee</p>
+                                <p class="text-lg font-bold">2.9%</p>
+                            </div>
+                            <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                                <p class="text-[10px] font-bold text-slate-500 uppercase">Tax Rate</p>
+                                <p class="text-lg font-bold">Variable</p>
+                            </div>
+                        </div>
+                        <button class="w-full py-4 bg-indigo-500 rounded-2xl font-black text-sm tracking-widest hover:bg-indigo-400 transition-all">UPDATE PROTOCOLS</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[3rem] p-10 shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-black text-slate-900 mb-6">Security Logs</h3>
+                    <div class="space-y-4 font-mono text-[11px]">
+                        <div class="flex gap-4 text-emerald-600">
+                            <span>[14:20:01]</span>
+                            <span class="font-bold">PAYOUT_RELEASED: Rs14,200.00 to Merchant_ID_882</span>
+                        </div>
+                        <div class="flex gap-4 text-slate-400">
+                            <span>[14:18:45]</span>
+                            <span>USER_SIGNUP: Customer_3910 via OAuth_Google</span>
+                        </div>
+                        <div class="flex gap-4 text-red-500">
+                            <span>[14:05:12]</span>
+                            <span class="font-bold italic">FLAG_RAISED: Unusual Transaction Spike (Vendor_44)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-white border-t border-slate-100 pt-20 pb-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2 md:col-span-1">
+                <h1 class="text-2xl font-extrabold tracking-tighter text-slate-900 mb-6">nepmarket<span class="text-indigo-600">.</span></h1>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">The world's leading multi-vendor marketplace for premium lifestyle products and independent boutiques.</p>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 cursor-pointer hover:bg-indigo-600 hover:text-white transition-all"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg></div>
+                    <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 cursor-pointer hover:bg-indigo-600 hover:text-white transition-all"><svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Shop</h4>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Latest Drops</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Weekly Trending</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Vendor Directory</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Gift Cards</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Business</h4>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Become a Seller</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Marketplace API</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Vendor Fees</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Safety Center</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-slate-900 mb-6 uppercase text-xs tracking-widest">Support</h4>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Help Center</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Track Your Order</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Refund Policy</li>
+                    <li class="hover:text-indigo-600 cursor-pointer transition-colors">Contact Us</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-slate-100 pt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-slate-400 text-xs font-medium">© 2026 nepmarket Marketplace. Built for Global Creators.</p>
+            <div class="flex gap-8 text-xs font-bold text-slate-400">
+                <span class="hover:text-indigo-600 cursor-pointer transition-colors">Privacy Policy</span>
+                <span class="hover:text-indigo-600 cursor-pointer transition-colors">Terms of Service</span>
+            </div>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+    function showTab(tabId){
+        // Hide all tabs
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        
+        // Show selected tab
+        document.getElementById(tabId).classList.add('active');
+
+        // Nav UI update
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('bg-white', 'shadow-sm', 'text-slate-800');
+            btn.classList.add('text-slate-500');
+        });
+        
+        // Find the button that was clicked or matches the tabId
+        if(event && event.currentTarget.classList.contains('nav-btn')) {
+            event.currentTarget.classList.add('bg-white', 'shadow-sm', 'text-slate-800');
+        }
+    }
+
+    function openProduct(name, price, img, vendor) {
+        // Update Detail Content
+        document.getElementById('detail-title').innerText = name;
+        document.getElementById('detail-price').innerText = price;
+        document.getElementById('detail-img').src = img + '?q=80&w=1000';
+        document.getElementById('detail-vendor').innerText = "Vendor: " + vendor;
+
+        // Switch Tab
+        showTab('product-detail');
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
